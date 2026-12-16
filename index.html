@@ -20,17 +20,23 @@
         />
       </header>
       <main class="content">
+        <section class="page__section connection" aria-labelledby="connection-title">
+          <h2 id="connection-title">Подключение к Mesto</h2>
+          <form class="connection__form">
+            <label>Идентификатор группы <input name="cohort" required /></label>
+            <label>Учебный токен <input name="token" type="password" required /></label>
+            <button type="submit">Подключиться</button>
+          </form>
+        </section>
+        <p class="page__section connection__status" role="status"></p>
         <section class="profile page__section">
-          <div
-            class="profile__image"
-            style="background-image: url('./src/images/avatar.jpg')"
-          ></div>
+          <button class="profile__image" type="button" aria-label="Обновить аватар" disabled></button>
           <div class="profile__info">
-            <h1 class="profile__title">Жак-Ив Кусто</h1>
-            <button class="profile__edit-button" type="button"></button>
-            <p class="profile__description">Исследователь океана</p>
+            <h1 class="profile__title"></h1>
+            <button class="profile__edit-button" type="button" aria-label="Редактировать профиль" disabled></button>
+            <p class="profile__description"></p>
           </div>
-          <button class="profile__add-button" type="button"></button>
+          <button class="profile__add-button" type="button" aria-label="Добавить карточку" disabled></button>
         </section>
         <section class="places page__section">
           <ul class="places__list"></ul>
@@ -42,7 +48,7 @@
 
       <div class="popup popup_type_edit">
         <div class="popup__content">
-          <button type="button" class="popup__close"></button>
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
           <h3 class="popup__title">Редактировать профиль</h3>
           <form class="popup__form" name="edit-profile" novalidate>
             <label class="popup__label">
@@ -75,6 +81,7 @@
               />
               <span class="popup__error user-description-error" id="user-description-error" aria-live="polite"></span>
             </label>
+            <p class="popup__request-error" role="alert"></p>
             <button
               type="submit"
               class="button popup__button popup__button_disabled"
@@ -88,7 +95,7 @@
 
       <div class="popup popup_type_new-card">
         <div class="popup__content">
-          <button type="button" class="popup__close"></button>
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
           <h3 class="popup__title">Новое место</h3>
           <form class="popup__form" name="new-place" novalidate>
             <label class="popup__label">
@@ -119,6 +126,7 @@
               />
               <span class="popup__error place-link-error" id="place-link-error" aria-live="polite"></span>
             </label>
+            <p class="popup__request-error" role="alert"></p>
             <button
               type="submit"
               class="button popup__button popup__button_disabled"
@@ -132,30 +140,26 @@
 
       <div class="popup popup_type_image">
         <div class="popup__content popup__content_content_image">
-          <button type="button" class="popup__close"></button>
-          <img src="" alt="" class="popup__image" />
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
+          <img alt="" class="popup__image" />
           <p class="popup__caption"></p>
         </div>
       </div>
 
-<!--      <div class="popup popup_type_remove-card">-->
-<!--        <div class="popup__content">-->
-<!--          <button type="button" class="popup__close"></button>-->
-<!--          <h3 class="popup__title">Вы уверены?</h3>-->
-<!--          <form class="popup__form" name="remove-card" novalidate>-->
-<!--            <button-->
-<!--              type="submit"-->
-<!--              class="button popup__button"-->
-<!--            >-->
-<!--              Да-->
-<!--            </button>-->
-<!--          </form>-->
-<!--        </div>-->
-<!--      </div>-->
+      <div class="popup popup_type_remove-card">
+        <div class="popup__content">
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
+          <h3 class="popup__title">Вы уверены?</h3>
+          <form class="popup__form" name="remove-card" novalidate>
+            <p class="popup__request-error" role="alert"></p>
+            <button type="submit" class="button popup__button">Да</button>
+          </form>
+        </div>
+      </div>
 
       <div class="popup popup_type_edit-avatar">
         <div class="popup__content">
-          <button type="button" class="popup__close"></button>
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
           <h3 class="popup__title">Обновить аватар</h3>
           <form class="popup__form" name="edit-avatar" novalidate>
             <label class="popup__label">
@@ -170,6 +174,7 @@
               />
               <span class="popup__error user-avatar-error" id="user-avatar-error" aria-live="polite"></span>
             </label>
+            <p class="popup__request-error" role="alert"></p>
             <button
               type="submit"
               class="button popup__button popup__button_disabled"
@@ -181,46 +186,25 @@
         </div>
       </div>
 
-<!--      <div class="popup popup_type_info">-->
-<!--        <div class="popup__content popup__content_content_info">-->
-<!--          <button type="button" class="popup__close"></button>-->
-<!--          <h3 class="popup__title"></h3>-->
-<!--          <dl class="popup__info"></dl>-->
-
-<!--          <h4 class="popup__text"></h4>-->
-<!--          <ul class="popup__list"></ul>-->
-<!--        </div>-->
-<!--      </div>-->
     </div>
 
     <script src="./src/scripts/index.js" defer type="module"></script>
 
     <template id="card-template">
       <li class="places__item card">
-        <img class="card__image" src="" alt="" />
+        <img class="card__image" alt="" />
         <div class="card__control">
-          <!--<button type="button" class="card__control-button card__control-button_type_info"></button>-->
-          <button type="button" class="card__control-button card__control-button_type_delete"></button>
+          <button type="button" class="card__control-button card__control-button_type_delete" aria-label="Удалить карточку"></button>
         </div>
         <div class="card__description">
           <h2 class="card__title"></h2>
           <div class="card__likes">
-            <button type="button" class="card__like-button"></button>
-            <!--<p class="card__like-count"></p>-->
-          </div>
+            <button type="button" class="card__like-button" aria-label="Нравится"></button>
+            <p class="card__like-count"></p>
+            </div>
         </div>
       </li>
     </template>
 
-<!--    <template id="popup-info-definition-template">-->
-<!--      <div class="popup__info-item">-->
-<!--        <dt class="popup__info-term"></dt>-->
-<!--        <dd class="popup__info-description"></dd>-->
-<!--      </div>-->
-<!--    </template>-->
-
-<!--    <template id="popup-info-user-preview-template">-->
-<!--      <li class="popup__list-item popup__list-item_type_badge"></li>-->
-<!--    </template>-->
   </body>
 </html>

@@ -11,3 +11,39 @@
 @import url('../blocks/popup/_is-animated/popup_is-animated.css');
 @import url('../blocks/popup/_is-opened/popup_is-opened.css');
 /*Импортируем на уровень выше*/
+
+.connection {
+  padding-block: 24px;
+}
+
+.connection__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.connection__form label {
+  display: grid;
+  gap: 4px;
+}
+
+.connection__status:not(:empty) {
+  padding-block: 12px;
+}
+
+.profile__image {
+  border: 0;
+  background-color: #222;
+}
+
+.popup__request-error {
+  margin: 0;
+  color: #b90000;
+  font-size: 13px;
+}
+
+.popup__request-error:not(:empty) {
+  margin-bottom: 12px;
+}
